@@ -1,0 +1,43 @@
+default_workflow_ref: process-requests
+
+workflows:
+  - id: process-requests
+    name: "Prior Authorization Processing"
+    description: "Full pipeline: ingest requests, validate intake, review medical necessity, estimate costs, calculate deadlines, adjudicate, generate determination letters, update log"
+    phases:
+      - ingest-requests
+      - validate-intake:
+          on_verdict:
+            pend:
+              target: generate-letters   # Skip to letters for incomplete requests
+            advance:
+              target: review-medical-necessity
+      - review-medical-necessity
+      - estimate-costs
+      - calculate-deadlines
+      - adjudicate:
+          on_verdict:
+            approved:
+              target: generate-letters
+            denied:
+              target: generate-letters
+            pend-for-review:
+              target: generate-letters
+            request-more-info:
+              target: generate-letters
+          max_rework_attempts: 2
+      - generate-letters
+      - update-log
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: false
+        auto_merge: false
+
+  - id: deadline-monitor
+    name: "Deadline Monitoring"
+    description: "Scans open requests for approaching regulatory deadlines and generates escalation report for PA operations team"
+    phases:
+      - check-deadlines
+      - escalation-report

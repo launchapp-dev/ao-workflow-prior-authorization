@@ -1,0 +1,54 @@
+urgency_thresholds:
+  standard:
+    deadline_days: 14
+    warning_hours: 48
+    critical_hours: 24
+  urgent:
+    deadline_hours: 72
+    warning_hours: 12
+    critical_hours: 4
+  retrospective:
+    deadline_days: 30
+    warning_hours: 72
+    critical_hours: 24
+
+auto_approve_criteria:
+  enabled: true
+  conditions:
+    - medical_necessity: met
+      confidence: high
+      cost_within_limits: true
+      procedure_category: routine
+    - medical_necessity: met
+      confidence: high
+      cost_within_limits: true
+      procedure_category: imaging
+
+deadline_auto_approve:
+  enabled: true
+  trigger_hours_remaining: 4    # Auto-approve routine requests within 4 hours of deadline
+  applies_to: [standard, retrospective]
+  excludes_categories: [experimental, high_cost]
+
+tracking_format: "PA-{date}-{seq:03d}"
+auth_number_format: "AUTH-{date}-{seq:03d}"
+
+high_cost_threshold: 50000.00
+
+appeal_deadline_days: 60
+additional_info_deadline_days: 45
+
+iro_contact:
+  name: "State Independent Review Organization"
+  phone: "1-800-555-0199"
+  address: "123 Review Board Ave, State Capital, ST 00000"
+
+nondiscrimination_notice: |
+  This organization complies with applicable federal civil rights laws and does not discriminate
+  on the basis of race, color, national origin, age, disability, or sex. ATENCIÓN: Si habla
+  español, tiene a su disposición servicios gratuitos de asistencia lingüística.
+
+required_denial_language: |
+  You have the right to appeal this determination. Your appeal must be submitted within
+  60 days of receiving this letter. You also have the right to an independent external review
+  of this decision. Please see the appeal rights section of this letter for instructions.

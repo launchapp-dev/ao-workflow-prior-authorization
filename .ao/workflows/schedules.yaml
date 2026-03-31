@@ -1,0 +1,10 @@
+schedules:
+  - id: daily-processing
+    cron: "0 6 * * *"
+    workflow_ref: process-requests
+    enabled: true
+
+  - id: deadline-watch
+    cron: "0 */4 * * *"
+    workflow_ref: deadline-monitor
+    enabled: true

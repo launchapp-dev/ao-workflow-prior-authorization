@@ -1,0 +1,23 @@
+{
+  "member_id": "MBR-003456",
+  "member_name": "Sarah Nakamura",
+  "date_of_birth": "1979-05-30",
+  "plan_id": "standard_ppo",
+  "group_number": "GRP-44556",
+  "provider_npi": "1122334455",
+  "provider_name": "University Medical Center — Oncology",
+  "provider_tax_id": "56-7890123",
+  "contact_phone": "555-567-8901",
+  "contact_fax": "555-567-8902",
+  "diagnosis_codes": ["C18.9"],
+  "procedure_codes": ["96413", "96415"],
+  "place_of_service": "22",
+  "service_date_requested": "2026-04-20",
+  "submission_date": "2026-03-31",
+  "urgency": "standard",
+  "clinical_notes_attached": true,
+  "referral_attached": false,
+  "experimental_flag": true,
+  "clinical_summary": "46-year-old female with stage III colon cancer (pathology confirmed 2025-08-15). Has completed 6 cycles of FOLFOX chemotherapy with disease progression noted on CT scan 2026-02-28. Oncologist (Dr. Elena Vasquez) requesting authorization for nivolumab (Opdivo) infusion — FDA approved for MSI-H/dMMR colorectal cancer. Molecular testing from 2026-01-10 confirms MSI-H (microsatellite instability-high) status. Standard FOLFOX chemotherapy has failed. NCCN guidelines (v3.2025) list nivolumab as Category 1 recommendation for MSI-H mCRC after progression on fluoropyrimidine-based therapy. No contraindications to immunotherapy. Performance status ECOG 1.",
+  "urgency_justification": null
+}

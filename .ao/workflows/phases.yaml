@@ -1,0 +1,156 @@
+phases:
+  # ── process-requests workflow ────────────────────────────────────────────────
+
+  ingest-requests:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/ingest-requests.sh"]
+      cwd_mode: project_root
+      timeout_secs: 120
+
+  validate-intake:
+    mode: agent
+    agent: intake-validator
+    directive: |
+      Scan all files in data/pending/ directory.
+      For each pending request JSON file:
+        1. Read the file and validate completeness per your system prompt rules
+        2. Check config/benefit-plans.yaml to validate plan_id format and HMO referral requirements
+        3. Scan data/request-log.json (if it exists) for duplicate requests (same member_id + procedure_codes + service_date)
+        4. Write the validation result to data/validated/{tracking_number}.json
+        5. Log incomplete/invalid requests — do NOT write them to validated/ with status complete
+
+      After processing ALL files in data/pending/, emit the decision contract JSON as the final line of your response.
+      If complete_count = 0 (nothing to process), verdict should be "pend" with reasoning explaining no valid requests.
+      If any complete requests exist, verdict should be "advance".
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, reasoning, complete_count, incomplete_count]
+
+  review-medical-necessity:
+    mode: agent
+    agent: clinical-reviewer
+    directive: |
+      Read all files in data/validated/ where status = "complete".
+      For each complete validated request:
+        1. Read config/medical-guidelines.yaml to find the relevant guideline section for the procedure codes
+        2. Evaluate each criterion in the guideline against the submitted documentation
+        3. For cases with complex: multiple comorbidities, experimental procedures, or conflicting evidence —
+           use sequential thinking MCP to reason step by step through the clinical decision
+        4. Assess evidence quality (high/medium/low) based on what documentation is marked as attached
+        5. Write clinical review findings to data/clinical-review/{tracking_number}.json
+
+      If a procedure code is not found in medical-guidelines.yaml, note it as "no specific guideline —
+      apply general medical necessity standard" and mark confidence as "medium".
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  estimate-costs:
+    mode: agent
+    agent: cost-estimator
+    directive: |
+      Read all files in data/validated/ where status = "complete".
+      For each complete validated request:
+        1. Look up each procedure code in config/fee-schedule.yaml
+        2. Look up the member's plan in config/benefit-plans.yaml using plan_id from the request
+        3. Calculate member responsibility and plan payment per your cost calculation rules
+        4. Check for CCI bundling: if multiple codes are in the same procedure family, flag bundling_applied
+        5. Write cost estimate to data/cost-estimate/{tracking_number}.json
+
+      If a procedure code is not found in fee-schedule.yaml, use allowed_amount: 0.00 and add a flag:
+      "procedure_code_not_in_fee_schedule" — the adjudicator will handle this.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  calculate-deadlines:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/calculate-deadlines.sh"]
+      cwd_mode: project_root
+      timeout_secs: 60
+
+  adjudicate:
+    mode: agent
+    agent: adjudicator
+    directive: |
+      Read all files in data/clinical-review/ and data/cost-estimate/ for each tracking number.
+      Also read data/deadlines/{tracking_number}.json for deadline status.
+      Read config/auth-config.yaml for auto-approve criteria.
+
+      For each request, synthesize the clinical review + cost estimate + deadline information
+      and make the authorization determination per your decision framework.
+
+      IMPORTANT: Process each request independently. Write the determination to
+      data/determinations/{tracking_number}.json before moving to the next request.
+
+      After processing ALL requests, emit the decision contract JSON as the final line.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, reasoning, requests_processed, approved_count, denied_count]
+
+  generate-letters:
+    mode: agent
+    agent: letter-generator
+    directive: |
+      Read all files in data/determinations/.
+      For each determination:
+        1. Read data/validated/{tracking_number}.json for member and provider contact information
+        2. Read config/letter-templates.yaml for required regulatory language and structure
+        3. Generate the appropriate letter type (approval/denial/pend/request-more-info)
+        4. Write the human-readable letter to output/letters/{tracking_number}.md
+        5. Write the structured letter data to data/letters/{tracking_number}.json
+
+      Ensure every denial letter includes the external IRO information from the template.
+      Ensure every letter has the member's name, tracking number, and date prominently displayed.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  update-log:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/update-log.sh"]
+      cwd_mode: project_root
+      timeout_secs: 120
+
+  # ── deadline-monitor workflow ─────────────────────────────────────────────────
+
+  check-deadlines:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/check-deadlines.sh"]
+      cwd_mode: project_root
+      timeout_secs: 60
+
+  escalation-report:
+    mode: agent
+    agent: letter-generator
+    directive: |
+      Read output/deadline-alerts.md which contains the list of requests approaching their deadlines.
+      Read data/deadline-dashboard.json for the current deadline status summary.
+
+      Generate an escalation report (output/escalation-report.md) that includes:
+      1. CRITICAL ITEMS (within 12 hours of deadline for urgent, 24 hours for standard)
+         - Tracking number, member name, procedure, hours remaining
+         - Recommended action: auto-approve / expedite / escalate to medical director
+      2. WARNING ITEMS (within 48 hours for standard, 12 hours for urgent)
+         - Same format
+      3. SUMMARY TABLE
+         - Total open requests by status and urgency class
+         - Requests at risk of deadline violation
+
+      Prioritize clarity — this report goes to the PA operations supervisor.
+      Format with clear headers and the most urgent items first.
+    capabilities:
+      mutates_state: false
+      writes_files: true

@@ -1,0 +1,22 @@
+{
+  "member_id": "MBR-001234",
+  "member_name": "Patricia Hernandez",
+  "date_of_birth": "1958-03-22",
+  "plan_id": "standard_ppo",
+  "group_number": "GRP-56789",
+  "provider_npi": "1234567890",
+  "provider_name": "Dr. James Chen, MD — Orthopedic Surgery",
+  "provider_tax_id": "45-6789012",
+  "contact_phone": "555-234-5678",
+  "contact_fax": "555-234-5679",
+  "diagnosis_codes": ["M17.11", "M54.5"],
+  "procedure_codes": ["27447"],
+  "place_of_service": "21",
+  "service_date_requested": "2026-04-15",
+  "submission_date": "2026-03-31",
+  "urgency": "standard",
+  "clinical_notes_attached": true,
+  "referral_attached": false,
+  "clinical_summary": "66-year-old female with severe right knee osteoarthritis (Kellgren-Lawrence grade 4 on weight-bearing X-rays). Has completed 8 weeks of physical therapy, 6 months of NSAID therapy (naproxen 500mg BID), and 3 rounds of corticosteroid injections with no lasting relief. Severe functional limitation — cannot walk more than 1 block, unable to climb stairs without assistance. BMI 27. Orthopedic evaluation 2026-03-10 recommends total knee replacement. Weight-bearing AP and lateral X-rays from 2026-02-20 show complete medial compartment joint space loss.",
+  "urgency_justification": null
+}

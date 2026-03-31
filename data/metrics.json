@@ -1,0 +1,11 @@
+{
+  "approved": 0,
+  "denied": 0,
+  "pend_for_review": 0,
+  "request_more_info": 0,
+  "total": 0,
+  "approval_rate": 0,
+  "denial_rate": 0,
+  "pend_rate": 0,
+  "last_updated": null
+}

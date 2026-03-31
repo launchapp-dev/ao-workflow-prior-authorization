@@ -1,0 +1,126 @@
+fee_schedule:
+  # Orthopedic Surgery
+  "27447":
+    description: "Total knee arthroplasty"
+    allowed_amount: 28500.00
+    facility_fee: 18200.00
+    professional_fee: 10300.00
+    category: surgical
+
+  "27130":
+    description: "Total hip arthroplasty"
+    allowed_amount: 26800.00
+    facility_fee: 17000.00
+    professional_fee: 9800.00
+    category: surgical
+
+  "29881":
+    description: "Arthroscopy, knee, surgical"
+    allowed_amount: 4200.00
+    facility_fee: 2800.00
+    professional_fee: 1400.00
+    category: surgical
+
+  # Imaging — MRI
+  "72148":
+    description: "MRI lumbar spine without contrast"
+    allowed_amount: 1250.00
+    facility_fee: 850.00
+    professional_fee: 400.00
+    category: imaging
+
+  "72149":
+    description: "MRI lumbar spine with contrast"
+    allowed_amount: 1450.00
+    facility_fee: 1000.00
+    professional_fee: 450.00
+    category: imaging
+
+  "72158":
+    description: "MRI lumbar spine without and with contrast"
+    allowed_amount: 1650.00
+    facility_fee: 1150.00
+    professional_fee: 500.00
+    category: imaging
+
+  "70553":
+    description: "MRI brain without and with contrast"
+    allowed_amount: 1800.00
+    facility_fee: 1250.00
+    professional_fee: 550.00
+    category: imaging
+
+  "70551":
+    description: "MRI brain without contrast"
+    allowed_amount: 1400.00
+    facility_fee: 950.00
+    professional_fee: 450.00
+    category: imaging
+
+  # Imaging — CT
+  "74177":
+    description: "CT abdomen and pelvis with contrast"
+    allowed_amount: 950.00
+    facility_fee: 650.00
+    professional_fee: 300.00
+    category: imaging
+
+  "74178":
+    description: "CT abdomen and pelvis without and with contrast"
+    allowed_amount: 1100.00
+    facility_fee: 750.00
+    professional_fee: 350.00
+    category: imaging
+
+  # Cardiac
+  "93458":
+    description: "Left heart catheterization"
+    allowed_amount: 8750.00
+    facility_fee: 6200.00
+    professional_fee: 2550.00
+    category: cardiac
+
+  "93459":
+    description: "Left heart catheterization with left ventriculography"
+    allowed_amount: 9200.00
+    facility_fee: 6500.00
+    professional_fee: 2700.00
+    category: cardiac
+
+  "93460":
+    description: "Right and left heart catheterization"
+    allowed_amount: 11500.00
+    facility_fee: 8200.00
+    professional_fee: 3300.00
+    category: cardiac
+
+  "93306":
+    description: "Echocardiography, transthoracic, complete"
+    allowed_amount: 820.00
+    facility_fee: 550.00
+    professional_fee: 270.00
+    category: cardiac
+
+  # Oncology Infusion
+  "96413":
+    description: "Chemotherapy infusion, initial hour"
+    allowed_amount: 350.00
+    facility_fee: 250.00
+    professional_fee: 100.00
+    category: oncology
+
+  "96415":
+    description: "Chemotherapy infusion, each additional hour"
+    allowed_amount: 120.00
+    facility_fee: 85.00
+    professional_fee: 35.00
+    category: oncology
+
+cci_bundles:
+  # Codes that cannot be billed together (bundle into primary code)
+  - primary: "72158"
+    bundled: ["72148", "72149"]   # With+without contrast bundles the separate codes
+  - primary: "74178"
+    bundled: ["74177"]
+  - primary: "93460"
+    bundled: ["93458", "93459"]

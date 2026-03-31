@@ -1,0 +1,125 @@
+guidelines:
+  orthopedic:
+    total_knee_arthroplasty:
+      icd10: ["M17.0", "M17.11", "M17.12", "M17.31", "M17.32"]
+      cpt: ["27447"]
+      category: surgical
+      criteria:
+        - "Documented failure of conservative treatment for minimum 6 months (physical therapy, NSAIDs, cortisone injections)"
+        - "Radiographic evidence of moderate-to-severe joint degeneration (Kellgren-Lawrence grade 3 or 4 on weight-bearing X-rays)"
+        - "Functional limitation documented — inability to perform activities of daily living due to pain or instability"
+        - "BMI less than 40, OR documentation of active participation in a weight management program if BMI ≥ 40"
+        - "Medically stable for surgery (pre-op clearance or documentation of acceptable surgical risk)"
+      required_documentation:
+        - "Orthopedic evaluation note within 90 days of request"
+        - "Weight-bearing X-rays with radiologist or orthopedist interpretation"
+        - "Physical therapy records (minimum 6 weeks of therapy)"
+        - "Trial of NSAIDs or contraindication documented"
+
+    total_hip_arthroplasty:
+      icd10: ["M16.0", "M16.11", "M16.12", "M16.31", "M16.32"]
+      cpt: ["27130"]
+      category: surgical
+      criteria:
+        - "Documented failure of conservative treatment for minimum 6 months"
+        - "Radiographic evidence of hip joint degeneration (Kellgren-Lawrence grade 3 or 4)"
+        - "Significant pain and functional impairment documented"
+        - "BMI less than 40 or documented weight management"
+      required_documentation:
+        - "Orthopedic evaluation within 90 days"
+        - "Hip X-rays (AP pelvis and lateral)"
+        - "Conservative treatment records"
+
+  imaging:
+    mri_lumbar_spine:
+      icd10: ["M54.5", "M54.4", "M51.16", "M51.17", "G55", "M47.816"]
+      cpt: ["72148", "72149", "72158"]
+      category: imaging
+      criteria:
+        - "Radicular symptoms or back pain persisting more than 6 weeks despite conservative treatment (rest, NSAIDs, physical therapy)"
+        - "OR presence of red flag symptoms: progressive neurological deficit, cauda equina syndrome, saddle anesthesia, loss of bowel/bladder control"
+        - "OR suspicion of serious pathology: cancer, infection, fracture"
+        - "No MRI of the same region performed within the prior 12 months (unless clinical change)"
+      required_documentation:
+        - "Clinical notes documenting symptoms, duration, and severity"
+        - "Conservative treatment records or red flag documentation"
+        - "Prior imaging results if available (to document 12-month gap)"
+
+    mri_brain:
+      icd10: ["G43.909", "R51", "G35", "G89.29", "R55"]
+      cpt: ["70553", "70551", "70552"]
+      category: imaging
+      criteria:
+        - "New or changing neurological symptoms not explained by prior workup"
+        - "OR screening for high-risk conditions (family history of aneurysm, MS evaluation)"
+        - "No MRI brain within prior 12 months unless acute change"
+      required_documentation:
+        - "Neurology or primary care note documenting indication"
+
+    ct_abdomen_pelvis:
+      icd10: ["R10.9", "K57.30", "C18.9", "R19.00"]
+      cpt: ["74177", "74178"]
+      category: imaging
+      criteria:
+        - "Evaluation of acute abdominal or pelvic symptoms not resolved with initial workup"
+        - "Cancer staging or follow-up per oncology protocol"
+        - "Suspected appendicitis, diverticulitis, or bowel obstruction"
+      required_documentation:
+        - "Clinical note documenting indication and prior workup results"
+
+  cardiac:
+    cardiac_catheterization:
+      icd10: ["I25.10", "I25.110", "I20.0", "I21.9", "I21.19"]
+      cpt: ["93458", "93459", "93460", "93461"]
+      category: cardiac
+      criteria:
+        - "Positive or indeterminate stress test result with clinical suspicion for coronary artery disease"
+        - "OR acute coronary syndrome (unstable angina, NSTEMI, STEMI) — expedited processing"
+        - "OR documented angina symptoms refractory to optimal medical therapy"
+        - "OR pre-operative evaluation for high-risk surgery with multiple cardiac risk factors"
+      required_documentation:
+        - "Stress test results with interpretation (if applicable)"
+        - "Emergency department evaluation note (for ACS)"
+        - "Current cardiac medication list"
+        - "Cardiology consultation note"
+
+    echocardiogram:
+      icd10: ["I50.9", "I42.9", "I34.0", "I35.0", "I44.2"]
+      cpt: ["93306", "93307", "93308"]
+      category: cardiac
+      criteria:
+        - "Evaluation of known or suspected heart failure, valve disease, or cardiomyopathy"
+        - "No echocardiogram within prior 12 months unless acute change in clinical status"
+        - "Routine surveillance for known structural heart disease per guideline-recommended intervals"
+      required_documentation:
+        - "Cardiology or primary care note documenting indication"
+        - "Prior echocardiogram results if available"
+
+  oncology:
+    chemotherapy_infusion:
+      icd10: ["C18.9", "C34.10", "C50.919", "C61"]
+      cpt: ["96413", "96415", "96417"]
+      category: oncology
+      criteria:
+        - "Pathology-confirmed malignancy"
+        - "Chemotherapy regimen consistent with NCCN guidelines for tumor type and stage"
+        - "Oncologist attestation of treatment plan"
+        - "Patient performance status documented (ECOG or Karnofsky scale)"
+      required_documentation:
+        - "Pathology report confirming diagnosis"
+        - "Oncology treatment plan with regimen details"
+        - "Staging documentation"
+
+  experimental_investigational:
+    default:
+      category: experimental
+      criteria:
+        - "FDA approved for requested indication, OR"
+        - "Supported by peer-reviewed evidence from randomized controlled trials for requested indication, OR"
+        - "Listed in nationally recognized clinical compendium (NCCN, Micromedex) for off-label use"
+        - "Clinical benefit clearly outweighs risks for this patient's specific situation"
+      required_documentation:
+        - "Published peer-reviewed literature supporting use"
+        - "Specialist attestation and treatment rationale"
+        - "Documentation of failure of standard-of-care alternatives"
+      notes: "All experimental/investigational requests require medical director review"

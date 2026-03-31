@@ -1,0 +1,59 @@
+plans:
+  standard_ppo:
+    name: "Standard PPO"
+    plan_type: ppo
+    deductible: 2000.00
+    deductible_remaining: 2000.00   # Assume unmet for estimates (agent should update per claim history)
+    out_of_pocket_max: 8000.00
+    coinsurance: 0.20               # Member pays 20% after deductible
+    copay_specialist: 50.00
+    annual_max: null                # Unlimited
+    requires_referral: false
+    in_network_only: false
+    out_of_network_coinsurance: 0.40
+    benefit_limits: {}
+
+  basic_hmo:
+    name: "Basic HMO"
+    plan_type: hmo
+    deductible: 1500.00
+    deductible_remaining: 1500.00
+    out_of_pocket_max: 6000.00
+    coinsurance: 0.15
+    copay_specialist: 35.00
+    annual_max: 500000.00
+    requires_referral: true
+    in_network_only: true
+    out_of_network_coinsurance: null  # No OON coverage
+    benefit_limits:
+      physical_therapy_visits: 30     # Per calendar year
+      chiropractic_visits: 20
+
+  premium_ppo:
+    name: "Premium PPO Gold"
+    plan_type: ppo
+    deductible: 500.00
+    deductible_remaining: 500.00
+    out_of_pocket_max: 3000.00
+    coinsurance: 0.10
+    copay_specialist: 30.00
+    annual_max: null
+    requires_referral: false
+    in_network_only: false
+    out_of_network_coinsurance: 0.30
+    benefit_limits: {}
+
+  high_deductible_hdhp:
+    name: "High Deductible Health Plan"
+    plan_type: hdhp
+    deductible: 3000.00
+    deductible_remaining: 3000.00
+    out_of_pocket_max: 7500.00
+    coinsurance: 0.20
+    copay_specialist: 0.00          # No copay — full deductible applies first
+    annual_max: null
+    requires_referral: false
+    in_network_only: false
+    out_of_network_coinsurance: 0.40
+    benefit_limits: {}
+    hsa_eligible: true

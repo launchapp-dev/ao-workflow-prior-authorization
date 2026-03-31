@@ -1,0 +1,22 @@
+{
+  "member_id": "MBR-009012",
+  "member_name": "Robert Okonkwo",
+  "date_of_birth": "1962-07-14",
+  "plan_id": "premium_ppo",
+  "group_number": "GRP-99001",
+  "provider_npi": "5544332211",
+  "provider_name": "Metro Heart & Vascular Center",
+  "provider_tax_id": "23-4567890",
+  "contact_phone": "555-456-7890",
+  "contact_fax": "555-456-7891",
+  "diagnosis_codes": ["I20.0", "I25.10"],
+  "procedure_codes": ["93458"],
+  "place_of_service": "21",
+  "service_date_requested": "2026-04-02",
+  "submission_date": "2026-03-31",
+  "urgency": "urgent",
+  "clinical_notes_attached": true,
+  "referral_attached": false,
+  "clinical_summary": "63-year-old male with history of hypertension and hyperlipidemia presenting with new-onset chest pain at rest and on exertion over the past 48 hours. Troponin mildly elevated (0.06 ng/mL, normal <0.04). EKG shows ST depression in V4-V6. Nuclear stress test two weeks ago showed fixed inferior perfusion defect. Cardiology consultation completed 2026-03-30 — Dr. Amara Patel recommends urgent cardiac catheterization to evaluate for significant coronary artery disease. Current medications: metoprolol 50mg, atorvastatin 40mg, aspirin 81mg, isosorbide mononitrate 30mg.",
+  "urgency_justification": "Elevated troponin and ST changes indicating possible NSTEMI. Cardiology recommends urgent catheterization within 72 hours per AHA guidelines for high-risk NSTEMI."
+}

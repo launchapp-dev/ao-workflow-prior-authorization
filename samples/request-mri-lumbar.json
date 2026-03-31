@@ -1,0 +1,22 @@
+{
+  "member_id": "MBR-005678",
+  "member_name": "David Kim",
+  "date_of_birth": "1975-11-08",
+  "plan_id": "basic_hmo",
+  "group_number": "GRP-11223",
+  "provider_npi": "9876543210",
+  "provider_name": "Riverside Medical Group",
+  "provider_tax_id": "78-9012345",
+  "contact_phone": "555-345-6789",
+  "contact_fax": "555-345-6780",
+  "diagnosis_codes": ["M54.5", "M51.16"],
+  "procedure_codes": ["72148"],
+  "place_of_service": "22",
+  "service_date_requested": "2026-04-10",
+  "submission_date": "2026-03-31",
+  "urgency": "standard",
+  "clinical_notes_attached": true,
+  "referral_attached": true,
+  "clinical_summary": "50-year-old male presenting with 8 weeks of low back pain radiating to the left leg (L4-L5 distribution). Has completed 6 weeks of physical therapy and taken ibuprofen 600mg TID with minimal relief. Reports worsening numbness in left foot. No bowel or bladder changes. No prior lumbar MRI in the past 2 years. Primary care physician referral on file. Conservative treatment documented in chart. New neurological symptoms (foot numbness) warrant advanced imaging.",
+  "urgency_justification": null
+}

@@ -1,0 +1,127 @@
+templates:
+  approval:
+    subject: "Authorization Approval — {{auth_number}}"
+    opening: |
+      We are pleased to inform you that your request for prior authorization has been approved.
+      This letter serves as your official authorization notice.
+    required_sections:
+      - authorization_details
+      - approved_services
+      - conditions_and_limitations
+      - provider_submission_instructions
+      - member_rights
+      - contact_information
+    authorization_details_template: |
+      Authorization Number: {{auth_number}}
+      Member Name: {{member_name}}
+      Member ID: {{member_id}}
+      Date of Request: {{submission_date}}
+      Date of Determination: {{decision_date}}
+      Effective Date: {{effective_date}}
+      Expiration Date: {{expiration_date}}
+    member_rights: |
+      You have the right to request a copy of the clinical criteria used to make this decision.
+      If you have questions about this authorization, please contact Member Services at 1-800-555-0100.
+
+  denial:
+    subject: "Authorization Denial — Tracking Number {{tracking_number}}"
+    opening: |
+      After careful review of your prior authorization request, we have determined that the
+      requested service does not meet our medical necessity criteria at this time.
+    required_sections:
+      - request_details
+      - denial_reason
+      - clinical_criteria_not_met
+      - evidence_reviewed
+      - alternative_options
+      - appeal_rights
+      - external_review_rights
+      - contact_information
+      - nondiscrimination_notice
+    denial_reason_intro: |
+      The requested service was denied for the following reason(s):
+    clinical_criteria_header: |
+      The specific criteria that were not met are:
+    evidence_reviewed_header: |
+      We reviewed the following clinical information in making this determination:
+    appeal_rights: |
+      YOUR RIGHT TO APPEAL
+
+      You have the right to appeal this decision. Your written appeal must be submitted within
+      60 days of the date of this letter. To file an appeal, please:
+
+      1. Write to: Prior Authorization Appeals Department
+         P.O. Box 10000, Insurance City, ST 00000
+      2. Call: 1-800-555-0100
+      3. Fax: 1-800-555-0101
+
+      You may submit additional clinical information supporting the medical necessity of the
+      requested service. If your appeal is urgent (your health or ability to regain maximum
+      function may be in jeopardy), you may request an expedited appeal by calling the number above.
+
+    external_review_rights: |
+      YOUR RIGHT TO EXTERNAL INDEPENDENT REVIEW
+
+      If your internal appeal is denied, you have the right to request an independent external
+      review of our determination. An Independent Review Organization (IRO) will review your case
+      at no cost to you.
+
+      To request external review, contact:
+      State Independent Review Organization
+      Phone: 1-800-555-0199
+      Address: 123 Review Board Ave, State Capital, ST 00000
+
+      Your request for external review must be submitted within 4 months of receiving our
+      final adverse determination.
+
+  pend_for_review:
+    subject: "Authorization Pending Medical Director Review — {{tracking_number}}"
+    opening: |
+      Your prior authorization request requires additional clinical review by our Medical Director.
+      We are reviewing your case and will issue a determination as quickly as possible.
+    required_sections:
+      - request_details
+      - pending_reason
+      - expected_timeline
+      - contact_information
+
+  request_more_info:
+    subject: "Additional Information Required — {{tracking_number}}"
+    opening: |
+      We have reviewed your prior authorization request and require additional clinical information
+      before we can make a determination.
+    required_sections:
+      - request_details
+      - information_needed
+      - submission_deadline
+      - submission_instructions
+      - contact_information
+    information_needed_header: |
+      Please provide the following information within 45 days:
+    submission_deadline_notice: |
+      IMPORTANT: If we do not receive the requested information within 45 days, we may make
+      a determination based on the information currently available.
+    submission_instructions: |
+      You may submit additional information by:
+      - Fax: 1-800-555-0101 (include tracking number on cover sheet)
+      - Mail: Prior Authorization Department, P.O. Box 10000, Insurance City, ST 00000
+      - Provider Portal: provider.example-insurance.com (tracking number required)
+
+  footer:
+    nondiscrimination_notice: |
+      NOTICE OF NONDISCRIMINATION
+
+      This organization complies with applicable federal civil rights laws and does not discriminate
+      on the basis of race, color, national origin, age, disability, or sex. If you need these
+      documents in another format or language, please contact Member Services at 1-800-555-0100.
+
+      ATENCIÓN: Si habla español, tiene a su disposición servicios gratuitos de asistencia
+      lingüística. Llame al 1-800-555-0100.
+
+      注意：如果您使用繁體中文，您可以免費獲得語言援助服務。請致電 1-800-555-0100。
+    contact_information: |
+      Questions? Contact us:
+      Member Services: 1-800-555-0100 (TTY: 711)
+      Provider Relations: 1-800-555-0102
+      Hours: Monday–Friday 8 AM–8 PM, Saturday 9 AM–5 PM
+      provider.example-insurance.com | member.example-insurance.com
